@@ -92,3 +92,17 @@ Now you can open a serial terminal and test:
 ```bash
 picocom -b 9600 /dev/rfcomm0
 ```
+
+# Troubleshooting
+
+In case bind fails try to disable and stop all services related to BT and unbind current bindings:
+
+```bash
+sudo rfcomm release 0 2>/dev/null
+sudo rfcomm release 1 2>/dev/null
+```
+
+Then perform a reboot and start again:
+```bash
+sudo reboot
+```
